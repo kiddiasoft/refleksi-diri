@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Refleksi Keterhubungan & Penerimaan Diri Ibu</title>
+  <style>
+    :root {
+      --primary: #1e7c71;
+      --primary-dark: #155e55;
+      --primary-light: #e5f6f3;
+      --coral: #e86f5c;
+      --coral-light: #fff0ed;
+      --sunny: #f3a83b;
+      --sunny-light: #fff8e8;
+      --lavender: #7c69b5;
+      --lavender-light: #f3f0fa;
+      --text-main: #2b3438;
+      --text-muted: #5f6c72;
+      --border: #e5dfd9;
+      --danger: #d64545;
+      --danger-light: #fff1f1;
+      --warning: #c97316;
+      --warning-light: #fff7eb;
+      --success: #1f8a65;
+      --success-light: #e8f8f1;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 28px rgba(232, 111, 92, 0.08), 0 4px 12px rgba(30, 124, 113, 0.05);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(145deg, #fff3ef 0%, #fff9eb 45%, #eaf8f5 100%);
+      background-attachment: fixed;
+      color: var(--text-main); line-height: 1.58; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* Sticky / Statis Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      width: 100%;
+      background: rgba(255, 248, 244, 0.93);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid rgba(232, 111, 92, 0.16);
+      box-shadow: 0 4px 18px rgba(30, 124, 113, 0.06);
+      transition: padding 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sticky-header.is-scrolled {
+      box-shadow: 0 6px 22px rgba(30, 124, 113, 0.11);
+      background: rgba(255, 250, 247, 0.97);
+    }
+    .sticky-header-inner {
+      width: 100%;
+      max-width: 630px;
+      margin: 0 auto;
+      padding: 12px 16px 12px;
+      transition: padding 0.25s ease;
+    }
+    .sticky-header.is-scrolled .sticky-header-inner {
+      padding: 8px 16px 10px;
+    }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(90deg, var(--coral-light), var(--sunny-light));
+      color: #b84a39; border: 1px solid #f7d5cd; font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .assessor-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1.5px solid #cde2dd;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .assessor-top-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .header-title-block { text-align: center; }
+    .header-title-block h1 {
+      margin: 0;
+      font-size: 19.5px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      line-height: 1.28;
+      transition: font-size 0.25s ease;
+    }
+    .sticky-header.is-scrolled .header-title-block h1 { font-size: 17px; }
+    .header-subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-height: 44px;
+      opacity: 1;
+      overflow: hidden;
+      transition: max-height 0.25s ease, opacity 0.2s ease, margin 0.25s ease;
+    }
+    .sticky-header.is-scrolled .header-subtitle {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    @media (max-width: 480px) {
+      .badge-pill { font-size: 11px; padding: 4px 10px; }
+      .assessor-top-btn { font-size: 11.5px; padding: 4px 10px; }
+      .header-title-block h1 { font-size: 17.5px; }
+      .sticky-header.is-scrolled .header-title-block h1 { font-size: 15.5px; }
+      .header-subtitle { font-size: 12.5px; }
+    }
+
+    /* Progress Bar di dalam Sticky Header */
+    .progress-wrapper {
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-top: 10px;
+      border: 1.5px solid #f0ded8;
+      display: none;
+    }
+    .progress-header { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; gap: 8px; }
+    .progress-percent-badge { background: var(--sunny-light); color: #a86812; padding: 1px 9px; border-radius: 999px; font-size: 11.5px; border: 1px solid #f5dfa8; }
+    .progress-track { width: 100%; height: 8px; background-color: #f4ebe8; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--coral) 0%, var(--sunny) 52%, var(--primary) 100%); width: 0%; transition: width 0.4s ease; border-radius: 999px; }
+
+    /* Kontainer Konten Utama */
+    .app-container { width: 100%; max-width: 630px; padding: 18px 16px 44px; flex: 1; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96); border-radius: var(--radius-lg); padding: 24px 20px;
+      box-shadow: var(--shadow); border: 1.5px solid #f2e4df; margin-bottom: 16px; animation: fadeIn 0.32s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    .shake { animation: shake 0.35s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    .welcome-hero { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .hero-emoji {
+      width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, #ffe7e1, #fff3d6);
+      display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;
+    }
+    .section-title { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin: 0; }
+    .section-subtitle { font-size: 13px; color: var(--text-muted); margin: 2px 0 0; }
+    .empathy-note { background: linear-gradient(135deg, var(--sunny-light), #fff5ee); border-left: 4px solid var(--sunny); padding: 13px 15px; border-radius: var(--radius-sm); font-size: 13.5px; color: #5a411a; margin-bottom: 18px; }
+
+    .draft-banner { background: var(--sunny-light); border: 1.5px solid #f5dfa8; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; font-size: 13.5px; color: #5a411a; }
+    .draft-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 460px) { .form-grid { grid-template-columns: 1fr; } }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .field-group input, .field-group select {
+      padding: 11px 13px; border: 1.5px solid #e2d8d3; border-radius: var(--radius-sm);
+      font-size: 14.5px; color: var(--text-main); background: #fffdfb; outline: none;
+    }
+    .field-group input:focus, .field-group select:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(30, 124, 113, 0.12); }
+
+    .consent-box {
+      background: var(--primary-light); padding: 14px 15px; border-radius: var(--radius-md);
+      display: flex; align-items: flex-start; gap: 11px; cursor: pointer; margin-top: 8px; border: 1.5px solid #c3e6df;
+    }
+    .consent-box.error { border-color: var(--danger); background: var(--danger-light); }
+    .consent-box input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; cursor: pointer; }
+    .consent-box span { font-size: 13.5px; color: var(--text-main); }
+
+    .step-banner {
+      background: linear-gradient(135deg, #ffffff, #fff6f3); border: 1.5px solid #f4dcd5; border-radius: var(--radius-md);
+      padding: 12px 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #6b3b32; font-weight: 600;
+    }
+    .step-banner-emoji { font-size: 22px; flex-shrink: 0; }
+
+    .question-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--radius-lg);
+      padding: 19px 18px 17px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #efe3de;
+      margin-bottom: 14px;
+      scroll-margin-top: 170px;
+    }
+    .question-card.answered { border-color: #bfe3dc; }
+    .question-card.unanswered { border-color: var(--danger); background-color: #fff9f9; }
+    .q-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-number { font-size: 12px; font-weight: 700; color: var(--coral); background: var(--coral-light); padding: 3px 10px; border-radius: 999px; }
+    .q-done-check { font-size: 13px; color: var(--success); font-weight: 700; display: none; }
+    .question-card.answered .q-done-check { display: inline-block; }
+    .q-text { font-size: 15.5px; font-weight: 600; color: var(--text-main); margin: 6px 0 15px; line-height: 1.5; }
+    .options-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .options-stack { grid-template-columns: 1fr; } }
+    .option-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px;
+      border: 1.5px solid #e6ddd9; border-radius: var(--radius-md); background: #fffdfb; color: var(--text-main);
+      font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; transition: all 0.18s ease;
+    }
+    .option-btn:hover { border-color: #9ed2ca; background: #f3fbf9; }
+    .option-btn:focus-visible { outline: 3px solid #9ed2ca; outline-offset: 2px; }
+    .option-btn.selected { border-color: var(--primary); background: linear-gradient(135deg, #e5f6f3, #f1fbf9); color: var(--primary-dark); font-weight: 700; }
+    .option-emoji { font-size: 20px; line-height: 1; flex-shrink: 0; }
+
+    .nav-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .btn { flex: 1; padding: 14px 18px; border-radius: var(--radius-md); font-size: 15px; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.18s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #269487); color: #fff; box-shadow: 0 4px 14px rgba(30, 124, 113, 0.24); }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
+    .btn-secondary { background-color: #f2eae6; color: var(--text-main); flex: 0.55; }
+    .btn-secondary:hover { background-color: #e6dcd7; }
+    .btn-outline { background-color: #fff; border: 1.5px solid var(--primary); color: var(--primary-dark); font-size: 13.5px; padding: 11px 14px; }
+    .btn-outline:hover { background-color: var(--primary-light); }
+    .btn-ghost { background: #fff; border: 1.5px solid #d9c5bd; color: #8a4a3c; font-size: 13.5px; padding: 11px 14px; }
+    .btn-ghost:hover { background: var(--coral-light); }
+    .btn:focus-visible { outline: 3px solid #9ed2ca; outline-offset: 2px; }
+
+    .error-banner { display: none; background: var(--danger-light); color: var(--danger); border: 1.5px solid #f5c2c2; padding: 11px 14px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 600; margin-bottom: 12px; text-align: center; }
+
+    .thank-you-icon { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #ffe7e1, #e5f6f3); display: flex; align-items: center; justify-content: center; font-size: 34px; margin: 0 auto 14px; }
+    .sync-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bce2db;
+    }
+    .sync-status-pill.syncing { background: var(--sunny-light); color: #8c560d; border-color: #f3d79b; }
+    .sync-status-pill.synced { background: var(--success-light); color: var(--success); border-color: #b7e6d1; }
+    .sync-status-pill.offline { background: var(--warning-light); color: var(--warning); border-color: #f5d3a8; }
+
+    .grounding-box { background: linear-gradient(135deg, #f0faf7, #fff8eb); border-radius: var(--radius-md); padding: 16px 17px; margin: 16px 0; font-size: 14px; border: 1.5px solid #cde8e2; text-align: left; }
+    .referral-box { background: var(--lavender-light); border: 1.5px solid #d9d0ef; border-radius: var(--radius-md); padding: 14px 16px; margin: 14px 0; font-size: 13.5px; text-align: left; color: #3f3566; }
+    .assessor-gate { margin-top: 26px; padding-top: 18px; border-top: 1.5px dashed #e2d8d3; text-align: center; }
+
+    /* Modal PIN */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(25, 42, 40, 0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal-card { background: #fff; width: 100%; max-width: 390px; border-radius: var(--radius-lg); padding: 24px 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22); border: 1.5px solid #e6deda; text-align: center; }
+    .modal-lock-icon { width: 54px; height: 54px; border-radius: 16px; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 12px; }
+    .pin-input-wrap { position: relative; margin: 14px 0 8px; }
+    .pin-input { width: 100%; padding: 13px 44px 13px 16px; font-size: 20px; font-weight: 700; letter-spacing: 6px; text-align: center; border: 2px solid #d5ceca; border-radius: var(--radius-md); outline: none; color: var(--primary-dark); background: #fcfbfa; }
+    .pin-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(30, 124, 113, 0.14); }
+    .pin-input.error { border-color: var(--danger); background: var(--danger-light); }
+    .pin-toggle-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 18px; cursor: pointer; padding: 4px; }
+    .pin-error-text { color: var(--danger); font-size: 12.5px; font-weight: 600; min-height: 18px; margin: 4px 0 10px; }
+
+    /* Panel Asesor */
+    .assessor-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .assessor-header h2 { margin: 0 0 8px; font-size: 18px; color: #ffebc2; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+    .meta-pill { background: rgba(255, 255, 255, 0.16); padding: 4px 11px; border-radius: 999px; }
+    .disclaimer { background: var(--lavender-light); border-left: 4px solid var(--lavender); padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13px; color: #3f3566; margin-bottom: 16px; }
+
+    .dim-card { border: 1.5px solid #e9e2dd; border-radius: var(--radius-md); padding: 15px 16px; margin-bottom: 12px; background: #fffdfb; }
+    .dim-card.primary-score-card { border: 2px solid #b5dfd7; background: linear-gradient(135deg, #f5fcfb, #fffdf9); }
+    .dim-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .dim-name { font-weight: 700; font-size: 14.5px; color: var(--primary-dark); }
+    .score-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .status-low { background: var(--danger-light); color: var(--danger); }
+    .status-mid { background: var(--warning-light); color: var(--warning); }
+    .status-high { background: var(--success-light); color: var(--success); }
+    .dim-bar-track { height: 9px; background: #ece6e2; border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+    .dim-bar-fill { height: 100%; border-radius: 999px; }
+    .dim-meta { font-size: 12.5px; color: var(--text-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .dim-note { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; }
+
+    .probe-item { border-left: 4px solid var(--danger); background: var(--danger-light); padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 10px; }
+    .probe-item.strength { border-left-color: var(--success); background: var(--success-light); }
+    .probe-item.neutral { border-left-color: var(--primary); background: var(--primary-light); }
+    .probe-tag { font-size: 11.5px; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 4px; color: var(--danger); }
+    .probe-item.strength .probe-tag { color: var(--success); }
+    .probe-item.neutral .probe-tag { color: var(--primary-dark); }
+    .probe-q { font-size: 13.5px; font-weight: 600; margin: 0 0 6px; }
+    .probe-ans { font-size: 12.5px; color: var(--text-muted); margin: 0; }
+
+    .sheet-config-box {
+      background: #f5fbf9;
+      border: 1.5px solid #c6e5de;
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .sheet-url-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #c6d7d3;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-top: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+    .sheet-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 480px) { .sheet-btn-row { grid-template-columns: 1fr; } }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    @media (max-width: 480px) { .action-grid { grid-template-columns: 1fr; } }
+    .change-pin-panel { margin-top: 14px; padding: 14px; background: #f6faf9; border: 1.5px solid #cde5df; border-radius: var(--radius-md); }
+    .change-pin-row { display: flex; gap: 8px; margin-top: 8px; }
+    .change-pin-row input { flex: 1; padding: 10px 12px; border: 1.5px solid #cbd8d4; border-radius: var(--radius-sm); font-size: 15px; letter-spacing: 3px; text-align: center; font-weight: 700; }
+
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--primary-dark); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.2); display: none; z-index: 1100; max-width: 92vw; text-align: center; }
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff; }
+      .sticky-header { position: static; background: #fff; box-shadow: none; border-bottom: 1px solid #ddd; }
+      .app-container { max-width: 100%; padding: 12px 0 0; }
+      .no-print { display: none !important; }
+      .card, .dim-card, .probe-item { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Statis (Sticky di Bagian Atas) -->
+  <header class="sticky-header" id="stickyHeader">
+    <div class="sticky-header-inner">
+      <div class="header-top-row">
+        <span class="badge-pill">🌸 Ruang Refleksi Keterhubungan Ibu</span>
+        <button type="button" class="assessor-top-btn no-print" onclick="promptAssessorPin()" title="Buka Panel Khusus Asesor dengan PIN">
+          🔐 Akses Asesor
+        </button>
+      </div>
+
+      <div class="header-title-block">
+        <h1>Lembar Refleksi Keterhubungan & Penerimaan Diri</h1>
+        <p class="header-subtitle">Isilah dengan santai, jujur, dan sesuai perasaan Bunda/Ibu akhir-akhir ini ✨</p>
+      </div>
+
+      <div class="progress-wrapper" id="progressWrapper">
+        <div class="progress-header">
+          <span id="progressStepText">Halaman 1 dari 2</span>
+          <span class="progress-percent-badge" id="progressPercentText">0 dari 10 terjawab</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- LAYAR 0: Intro & persetujuan -->
+    <div id="screenIntro" class="card">
+      <div class="draft-banner hidden" id="draftBanner" role="status">
+        Ada sesi yang belum selesai untuk <strong id="draftCode">-</strong>. Lanjutkan sesi tersebut atau mulai baru?
+        <div class="draft-actions">
+          <button type="button" class="btn btn-primary" style="padding:10px 12px;font-size:13.5px;" onclick="restoreDraft()">Lanjutkan</button>
+          <button type="button" class="btn btn-ghost" onclick="discardDraft()">Mulai baru</button>
+        </div>
+      </div>
+
+      <div class="welcome-hero">
+        <div class="hero-emoji" aria-hidden="true">💐</div>
+        <div>
+          <h2 class="section-title">Assalamu'alaikum & Selamat Datang</h2>
+          <p class="section-subtitle">Terima kasih sudah meluangkan waktu sejenak untuk diri sendiri</p>
+        </div>
+      </div>
+
+      <div class="empathy-note">
+        <strong>💛 Catatan untuk Ibu:</strong> Tidak ada jawaban yang benar atau salah. Ada 10 pernyataan untuk memahami rasa diterima, keterhubungan, dan kenyamanan Ibu dalam menjalani peran sehari-hari. Jawaban hanya digunakan untuk keperluan asesmen ini.
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="subjectCode">Inisial / Kode Subjek *</label>
+          <input type="text" id="subjectCode" placeholder="Contoh: Ny. R" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="sessionNum">Sesi Pertemuan</label>
+          <select id="sessionNum">
+            <option value="Sesi 1">Sesi 1</option>
+            <option value="Sesi 2">Sesi 2</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="subjectAge">Usia Ibu (Opsional)</label>
+          <input type="text" id="subjectAge" placeholder="Contoh: 28 tahun" />
+        </div>
+        <div class="field-group">
+          <label for="childAge">Usia Anak (Opsional)</label>
+          <input type="text" id="childAge" placeholder="Contoh: 2 thn & 6 thn" />
+        </div>
+      </div>
+
+      <label class="consent-box" id="consentBox">
+        <input type="checkbox" id="consentCheck" />
+        <span>
+          <strong>🤝 Persetujuan Partisipasi:</strong> Saya memahami tujuan asesmen ini. Saya mengetahui bahwa jawaban saya disimpan secara rahasia untuk keperluan asesmen. Saya bersedia mengisi 10 pernyataan secara sukarela dan boleh berhenti kapan saja.
+        </span>
+      </label>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary" onclick="startQuestionnaire()">Mulai Pengisian ✨ &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LAYAR 1..2: Pernyataan (5 per halaman) -->
+    <div id="screenQuestions" class="hidden">
+      <div class="step-banner" id="stepBanner">
+        <span class="step-banner-emoji" id="stepBannerEmoji" aria-hidden="true">🌸</span>
+        <span id="stepBannerText"></span>
+      </div>
+      <div class="error-banner" id="errorBanner" role="alert">
+        Mohon pilih salah satu jawaban pada seluruh pernyataan di halaman ini ya, Bu.
+      </div>
+      <div id="questionsContainer"></div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary" id="btnPrev" onclick="prevStep()">&larr; Kembali</button>
+        <button type="button" class="btn btn-primary" id="btnNext" onclick="nextStep()">Lanjut &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LAYAR 3: Selesai -->
+    <div id="screenDone" class="card hidden" style="text-align: center;">
+      <div class="thank-you-icon" aria-hidden="true">🌷</div>
+      <h2 class="section-title" style="font-size: 20px;">Terima Kasih Banyak Atas Keterbukaan Ibu 💖</h2>
+      <div class="sync-status-pill" id="syncStatusPill">✅ Jawaban Ibu telah tercatat</div>
+      <p style="color: var(--text-muted); font-size: 14.5px; margin-bottom: 12px;">
+        Kejujuran dalam mengenali perasaan sendiri adalah bentuk kasih sayang terbaik untuk diri Ibu.
+      </p>
+
+      <div class="grounding-box">
+        <strong>🌿 Jeda Napas Sejenak:</strong><br />
+        Tarik napas perlahan melalui hidung selama 4 detik, tahan sejenak, lalu embuskan perlahan lewat mulut. Ibu tidak harus memikul semuanya sendirian hari ini.
+      </div>
+
+      <div class="referral-box">
+        <strong>Jika Ibu merasa lelah berkepanjangan, sedih terus-menerus, atau memiliki pikiran untuk menyakiti diri,</strong> sampaikan kepada asesor sekarang juga. Bantuan profesional: <span id="referralText"></span>
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--primary-dark); font-weight: 700;">
+        Silakan konfirmasi kepada pendamping / asesor Anda 🤝
+      </p>
+
+      <div class="assessor-gate no-print" id="assessorGate">
+        <button type="button" class="btn btn-outline" onclick="promptAssessorPin()">🔒 Buka Ringkasan Hasil (Khusus Asesor)</button>
+      </div>
+    </div>
+
+    <!-- LAYAR 4: Panel asesor -->
+    <div id="screenAssessor" class="hidden">
+      <div class="assessor-header">
+        <h2>📊 Ringkasan Skor & Panduan Klarifikasi Asesor</h2>
+        <div class="meta-pills" id="assessorMeta"></div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Catatan:</strong> Skor ini adalah indikasi awal dari instrumen yang belum divalidasi. Hasil ini bukan diagnosis dan tidak boleh dipakai sebagai satu-satunya dasar keputusan.
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="margin-bottom: 6px;">1. Skor Keterhubungan (10 Butir, Rentang 10–40)</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 14px;">
+          Butir negatif (R) sudah dikonversi otomatis (5 &minus; jawaban). Skor lebih tinggi menunjukkan keterhubungan dan penerimaan diri yang lebih kuat.
+        </p>
+        <div id="dimensionResults"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="margin-bottom: 6px;">2. Butir Prioritas Klarifikasi & Keselamatan</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 14px;">
+          Angka dalam kurung adalah skor konversi (1–4). Pada butir negatif, jawaban asli responden ditampilkan apa adanya.
+        </p>
+        <div id="probeResults"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="margin-bottom: 8px;">3. Rincian Jawaban Seluruh Butir (1–10)</h3>
+        <div id="allItemsTable" style="font-size: 13px;"></div>
+      </div>
+
+      <!-- Koneksi Google Sheets -->
+      <div class="card no-print">
+        <h3 class="section-title" style="margin-bottom: 6px;">4. Penyimpanan Google Sheets (Otomatis & Manual)</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 10px;">
+          Tempel URL Web App Google Apps Script di bawah ini agar setiap pengisian responden otomatis masuk sebagai baris baru di Google Sheet.
+        </p>
+
+        <div class="sheet-config-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size: 13px; font-weight: 700; color: var(--primary-dark);">Status Koneksi:</span>
+            <span id="sheetConnBadge" class="score-pill status-mid">Belum Dikonfigurasi</span>
+          </div>
+          <input
+            type="url"
+            id="gasUrlInput"
+            class="sheet-url-input"
+            placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+          />
+          <div class="sheet-btn-row">
+            <button type="button" class="btn btn-primary" style="padding: 10px 12px; font-size: 13px;" onclick="saveGasUrl()">
+              💾 Simpan URL Sheet
+            </button>
+            <button type="button" class="btn btn-outline" style="padding: 10px 12px; font-size: 13px;" onclick="sendCurrentToGoogleSheet(true)">
+              📤 Kirim Data Subjek Ini Sekarang
+            </button>
+          </div>
+          <div id="offlineQueueInfo" style="margin-top: 10px; font-size: 12.5px; color: #8a4a3c; display: none;"></div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn btn-primary" onclick="copySummaryToClipboard()">📋 Salin Ringkasan</button>
+          <button type="button" class="btn btn-outline" onclick="downloadTxtReport()">💾 Unduh Ringkasan (.txt)</button>
+          <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+          <button type="button" class="btn btn-outline" onclick="toggleChangePinPanel()">🔑 Ubah PIN Asesor</button>
+        </div>
+
+        <div id="changePinPanel" class="change-pin-panel hidden">
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary-dark);">Atur PIN Baru (4–6 digit angka)</div>
+          <div class="change-pin-row">
+            <input type="password" id="newPinInput" inputmode="numeric" maxlength="6" placeholder="PIN Baru" aria-label="PIN baru" />
+            <button type="button" class="btn btn-primary" style="flex: 0.6; padding: 10px 14px; font-size: 13.5px;" onclick="saveNewAssessorPin()">Simpan PIN</button>
+          </div>
+        </div>
+
+        <div class="nav-actions" style="margin-top: 12px; flex-direction: column;">
+          <button type="button" class="btn btn-ghost" onclick="resetSubject()">🧹 Subjek Baru (hapus data subjek ini dari layar)</button>
+          <button type="button" class="btn btn-secondary" onclick="lockAssessor()">🔒 Kunci & Tutup Panel Asesor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal PIN asesor -->
+  <div id="pinModal" class="modal-backdrop hidden no-print" onclick="handleBackdropClick(event)">
+    <div class="modal-card" id="pinModalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-lock-icon" aria-hidden="true">🔐</div>
+      <h3 class="section-title" style="font-size: 18px;" id="modalTitle">Verifikasi Akses Asesor</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin: 6px 0 0;" id="modalDesc">
+        Masukkan PIN khusus asesor (4–6 digit) untuk membuka panel hasil dan panduan klarifikasi.
+      </p>
+      <div class="pin-input-wrap">
+        <input type="password" id="pinInput" class="pin-input" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••" aria-label="PIN asesor" onkeydown="handlePinKeydown(event)" />
+        <button type="button" class="pin-toggle-btn" id="pinToggleBtn" onclick="togglePinVisibility()" aria-label="Tampilkan atau sembunyikan PIN">👁️</button>
+      </div>
+      <div class="pin-error-text" id="pinErrorText" role="alert"></div>
+      <div class="nav-actions" style="margin-top: 6px;">
+        <button type="button" class="btn btn-secondary" onclick="closePinModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="verifyAssessorPin()">Buka Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    // ===== Konfigurasi =====
+    // Tempel URL Web App Google Apps Script Anda di dalam tanda kutip di bawah ini
+    // agar otomatis aktif di semua HP/perangkat responden via GitHub Pages:
+    const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz_mDIQ-hQs4oCQtEzByYLJJ1nY7FsopRPi4Id5IzEliPs9_hFA8LNdaG5GravI8FKmkg/exec";
+
+    const REFERRAL_TEXT = "Layanan Konseling / Puskesmas / RS Terdekat / KemenPPPA SAPA 129";
+    const DEFAULT_ASSESSOR_PIN = "2026";
+    const PIN_HASH_KEY = "asesmen_ibu_assessor_pin_hash_v5";
+    const DRAFT_KEY = "asesmen_ibu_draft_v5";
+    const GAS_URL_KEY = "asesmen_ibu_gas_url_v5";
+    const OFFLINE_QUEUE_KEY = "asesmen_ibu_offline_queue_v5";
+
+    const SUB_FACETS = [
+      { id: "self", name: "Penerimaan & Keutuhan Diri" },
+      { id: "social", name: "Rasa Diterima & Keterhubungan Sosial/Keluarga" }
+    ];
+    const FACET_NAMES = {
+      self: "Penerimaan & Keutuhan Diri",
+      social: "Rasa Diterima & Keterhubungan Sosial/Keluarga",
+      spirit: "Keterhubungan Batin (butir tunggal, tidak dihitung faset)"
+    };
+
+    const STEP_BANNERS = [
+      { emoji: "🌸", text: "Halaman 1 dari 2: Tentang rasa utuh, penerimaan diri, dan makna peran Ibu." },
+      { emoji: "🌷", text: "Halaman 2 dari 2: Tentang ruang diterima apa adanya, ikatan dengan anak, dan ketenangan batin." }
+    ];
+
+    const QUESTIONS = [
+      { id: 1, facet: "self", reverse: false,
+        text: "Saya merasa utuh sebagai diri sendiri dalam menjalani peran sebagai seorang ibu." },
+      { id: 2, facet: "social", reverse: true,
+        text: "Saya sering merasa terasing atau sendirian secara emosional meskipun berada di tengah-tengah keluarga." },
+      { id: 3, facet: "social", reverse: false,
+        text: "Peran dan kehadiran saya sehari-hari terasa berarti bagi anak dan keluarga." },
+      { id: 4, facet: "self", reverse: false,
+        text: "Saya mampu menerima kelebihan dan keterbatasan diri apa adanya tanpa merasa harus menjadi orang lain agar diterima." },
+      { id: 5, facet: "self", reverse: true,
+        text: "Saya sering merasa tidak cocok atau tertinggal ketika membandingkan diri saya dengan ibu-ibu di lingkungan sekitar." },
+      { id: 6, facet: "social", reverse: false,
+        text: "Saya memiliki tempat di mana saya diterima sebagai pribadi, tidak hanya karena tugas rumah tangga dan pengasuhan." },
+      { id: 7, facet: "social", reverse: false,
+        text: "Saya merasa bisa jujur tentang rasa lelah saya kepada orang-orang terdekat." },
+      { id: 8, facet: "social", reverse: false,
+        text: "Saya merasa terhubung secara hangat dengan anak-anak saya meskipun hari-hari pengasuhan terasa melelahkan." },
+      { id: 9, facet: "spirit", reverse: false,
+        text: "Saya merasakan ketenangan batin dan rasa memiliki tempat bersandar yang aman di hadapan Allah SWT sebagai hamba-Nya." },
+      { id: 10, facet: "self", reverse: true,
+        text: "Saya sering mempertanyakan nilai diri saya." }
+    ];
+
+    const SCALE_LABELS = [
+      { val: 1, short: "STS", emoji: "🙁", label: "Sangat Tidak Sesuai" },
+      { val: 2, short: "TS", emoji: "😐", label: "Tidak Sesuai" },
+      { val: 3, short: "S", emoji: "🙂", label: "Sesuai" },
+      { val: 4, short: "SS", emoji: "😊", label: "Sangat Sesuai" }
+    ];
+
+    const ITEMS_PER_PAGE = 5;
+    const TOTAL_STEPS = Math.ceil(QUESTIONS.length / ITEMS_PER_PAGE);
+
+    // ===== State =====
+    let currentStep = 0;
+    let phase = "intro";
+    let previousPhaseBeforeAssessor = "intro";
+    let completedAt = null;
+    const answers = {};
+    let generatedReportText = "";
+    let toastTimer = null;
+    let sessionPinHash = null;
+    let currentSubmissionSynced = false;
+
+    // ===== Utilitas =====
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function fmtDate(iso) {
+      return new Date(iso).toLocaleString("id-ID", {
+        day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = "none"; }, 3600);
+    }
+
+    function answeredCount() {
+      return QUESTIONS.filter(q => answers[q.id]).length;
+    }
+
+    function getActiveGasUrl() {
+      try {
+        const stored = localStorage.getItem(GAS_URL_KEY);
+        if (stored && stored.trim().startsWith("https://")) {
+          return stored.trim();
+        }
+      } catch (e) {}
+      return (DEFAULT_GAS_WEBAPP_URL || "").trim();
+    }
+
+    function saveGasUrl() {
+      const input = document.getElementById("gasUrlInput");
+      const val = input.value.trim();
+      if (val && !val.startsWith("https://script.google.com/")) {
+        showToast("URL harus diawali https://script.google.com/...");
+        input.focus();
+        return;
+      }
+      try {
+        if (val) localStorage.setItem(GAS_URL_KEY, val);
+        else localStorage.removeItem(GAS_URL_KEY);
+      } catch (e) {}
+      updateSheetStatusUI();
+      showToast(val ? "URL Google Sheet berhasil disimpan." : "URL Google Sheet dihapus.");
+    }
+
+    // ===== Sticky Header scroll effect =====
+    window.addEventListener("scroll", () => {
+      const header = document.getElementById("stickyHeader");
+      if (!header) return;
+      if (window.scrollY > 24) header.classList.add("is-scrolled");
+      else header.classList.remove("is-scrolled");
+    }, { passive: true });
+
+    // ===== Penyimpanan sementara =====
+    function saveDraft() {
+      if (phase === "intro" || phase === "assessor") return;
+      try {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+          phase,
+          step: currentStep,
+          code: document.getElementById("subjectCode").value,
+          session: document.getElementById("sessionNum").value,
+          age: document.getElementById("subjectAge").value,
+          childAge: document.getElementById("childAge").value,
+          answers: { ...answers },
+          completedAt,
+          currentSubmissionSynced
+        }));
+      } catch (e) {}
+    }
+
+    function readDraft() {
+      try {
+        const raw = sessionStorage.getItem(DRAFT_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function clearDraft() {
+      try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    }
+
+    // ===== Navigasi layar =====
+    function showScreen(name) {
+      phase = name;
+      const ids = { intro: "screenIntro", questions: "screenQuestions", done: "screenDone", assessor: "screenAssessor" };
+      Object.values(ids).forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(ids[name]).classList.remove("hidden");
+      document.getElementById("progressWrapper").style.display = name === "questions" ? "block" : "none";
+      saveDraft();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function init() {
+      document.getElementById("referralText").textContent = REFERRAL_TEXT;
+      const d = readDraft();
+      if (d && d.phase && d.phase !== "intro") {
+        document.getElementById("draftCode").textContent = d.code || "-";
+        document.getElementById("draftBanner").classList.remove("hidden");
+      }
+      // Coba kirim antrean offline jika ada
+      flushOfflineQueue(false);
+    }
+
+    function clearAnswers() {
+      Object.keys(answers).forEach(k => delete answers[k]);
+    }
+
+    function resetFields() {
+      document.getElementById("subjectCode").value = "";
+      document.getElementById("sessionNum").value = "Sesi 1";
+      document.getElementById("subjectAge").value = "";
+      document.getElementById("childAge").value = "";
+      document.getElementById("consentCheck").checked = false;
+      document.getElementById("consentBox").classList.remove("error");
+    }
+
+    function restoreDraft() {
+      const d = readDraft();
+      if (!d) return discardDraft();
+      document.getElementById("subjectCode").value = d.code || "";
+      document.getElementById("sessionNum").value = d.session || "Sesi 1";
+      document.getElementById("subjectAge").value = d.age || "";
+      document.getElementById("childAge").value = d.childAge || "";
+      document.getElementById("consentCheck").checked = true;
+      clearAnswers();
+      Object.assign(answers, d.answers || {});
+      currentStep = d.step || 0;
+      completedAt = d.completedAt || null;
+      currentSubmissionSynced = !!d.currentSubmissionSynced;
+      document.getElementById("draftBanner").classList.add("hidden");
+      if (d.phase === "questions") {
+        showScreen("questions");
+        renderStep();
+      } else {
+        showScreen("done");
+        updateDoneSyncPill(currentSubmissionSynced ? "synced" : "local");
+      }
+    }
+
+    function discardDraft() {
+      clearDraft();
+      clearAnswers();
+      resetFields();
+      completedAt = null;
+      currentStep = 0;
+      currentSubmissionSynced = false;
+      document.getElementById("draftBanner").classList.add("hidden");
+    }
+
+    function startQuestionnaire() {
+      const codeInput = document.getElementById("subjectCode");
+      const consentCheck = document.getElementById("consentCheck");
+      const consentBox = document.getElementById("consentBox");
+
+      if (!codeInput.value.trim()) {
+        codeInput.focus();
+        showToast("Mohon isi inisial atau kode subjek terlebih dahulu.");
+        return;
+      }
+      if (!consentCheck.checked) {
+        consentBox.classList.add("error");
+        showToast("Mohon centang persetujuan partisipasi terlebih dahulu.");
+        return;
+      }
+      consentBox.classList.remove("error");
+      clearAnswers();
+      completedAt = null;
+      currentSubmissionSynced = false;
+      currentStep = 0;
+      showScreen("questions");
+      renderStep();
+    }
+
+    // ===== Halaman pernyataan =====
+    function renderStep() {
+      document.getElementById("errorBanner").style.display = "none";
+      const startIdx = currentStep * ITEMS_PER_PAGE;
+      const stepQuestions = QUESTIONS.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+      const bannerInfo = STEP_BANNERS[currentStep];
+      document.getElementById("stepBannerEmoji").textContent = bannerInfo.emoji;
+      document.getElementById("stepBannerText").textContent = bannerInfo.text;
+
+      document.getElementById("btnPrev").style.visibility = currentStep === 0 ? "hidden" : "visible";
+      document.getElementById("btnNext").textContent = currentStep === TOTAL_STEPS - 1 ? "Selesai & Simpan 🌸" : "Lanjut →";
+
+      document.getElementById("questionsContainer").innerHTML = stepQuestions.map(q => {
+        const selectedVal = answers[q.id] || null;
+        const answeredClass = selectedVal ? "answered" : "";
+        const optionsHtml = SCALE_LABELS.map(opt => {
+          const isSelected = selectedVal === opt.val;
+          return `
+            <button type="button" class="option-btn ${isSelected ? "selected" : ""}" role="radio"
+              aria-checked="${isSelected ? "true" : "false"}"
+              onclick="selectOption(${q.id}, ${opt.val})">
+              <span class="option-emoji" aria-hidden="true">${opt.emoji}</span>
+              <span>${opt.label}</span>
+            </button>`;
+        }).join("");
+
+        return `
+          <div class="question-card ${answeredClass}" id="qCard_${q.id}">
+            <div class="q-header-row">
+              <span class="q-number">Pernyataan ${q.id} dari ${QUESTIONS.length}</span>
+              <span class="q-done-check">✓ Terisi</span>
+            </div>
+            <p class="q-text" id="qText_${q.id}">${q.text}</p>
+            <div class="options-stack" role="radiogroup" aria-labelledby="qText_${q.id}">
+              ${optionsHtml}
+            </div>
+          </div>`;
+      }).join("");
+
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress() {
+      const stepNum = currentStep + 1;
+      const bannerInfo = STEP_BANNERS[currentStep];
+      const answered = answeredCount();
+      const pct = Math.round((answered / QUESTIONS.length) * 100);
+      document.getElementById("progressStepText").textContent = `${bannerInfo.emoji} Halaman ${stepNum} dari ${TOTAL_STEPS}`;
+      document.getElementById("progressPercentText").textContent = `${answered} dari ${QUESTIONS.length} terjawab`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function selectOption(qId, val) {
+      answers[qId] = val;
+      const card = document.getElementById(`qCard_${qId}`);
+      if (card) {
+        card.classList.remove("unanswered");
+        card.classList.add("answered");
+        card.querySelectorAll(".option-btn").forEach((btn, idx) => {
+          const on = SCALE_LABELS[idx].val === val;
+          btn.classList.toggle("selected", on);
+          btn.setAttribute("aria-checked", on ? "true" : "false");
+        });
+      }
+      document.getElementById("errorBanner").style.display = "none";
+      updateProgress();
+      saveDraft();
+    }
+
+    function nextStep() {
+      const startIdx = currentStep * ITEMS_PER_PAGE;
+      const stepQuestions = QUESTIONS.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+      let firstUnanswered = null;
+
+      stepQuestions.forEach(q => {
+        const card = document.getElementById(`qCard_${q.id}`);
+        if (!answers[q.id]) {
+          card.classList.add("unanswered");
+          if (!firstUnanswered) firstUnanswered = card;
+        } else {
+          card.classList.remove("unanswered");
+        }
+      });
+
+      if (firstUnanswered) {
+        document.getElementById("errorBanner").style.display = "block";
+        firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      if (currentStep < TOTAL_STEPS - 1) {
+        currentStep++;
+        renderStep();
+        saveDraft();
+      } else {
+        finishQuestionnaire();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+        saveDraft();
+      }
+    }
+
+    function updateDoneSyncPill(state) {
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      pill.className = "sync-status-pill";
+      if (state === "syncing") {
+        pill.classList.add("syncing");
+        pill.textContent = "⏳ Mengirim jawaban ke Google Sheet...";
+      } else if (state === "synced") {
+        pill.classList.add("synced");
+        pill.textContent = "✅ Jawaban tersimpan otomatis di Google Sheet";
+      } else if (state === "offline") {
+        pill.classList.add("offline");
+        pill.textContent = "📴 Tersimpan di perangkat (menunggu sinkronisasi)";
+      } else {
+        pill.textContent = "✅ Jawaban Ibu telah tercatat di perangkat";
+      }
+    }
+
+    function finishQuestionnaire() {
+      completedAt = new Date().toISOString();
+      showScreen("done");
+      sendCurrentToGoogleSheet(false);
+    }
+
+    // ===== Kalkulasi Skor & Payload Google Sheets =====
+    function getAdjustedScore(q, rawVal) {
+      return q.reverse ? (5 - rawVal) : rawVal;
+    }
+
+    function getRawLabel(rawVal) {
+      const found = SCALE_LABELS.find(s => s.val === rawVal);
+      return found ? `${found.emoji} ${found.label} (${found.short})` : "-";
+    }
+
+    function computeAssessmentPayload() {
+      if (answeredCount() < QUESTIONS.length) return null;
+
+      const code = document.getElementById("subjectCode").value.trim() || "Anonim";
+      const session = document.getElementById("sessionNum").value;
+      const age = document.getElementById("subjectAge").value.trim() || "-";
+      const childAge = document.getElementById("childAge").value.trim() || "-";
+      const finishedStr = completedAt ? fmtDate(completedAt) : fmtDate(new Date().toISOString());
+
+      let grandTotal = 0;
+      let selfTotal = 0;
+      let socialTotal = 0;
+      QUESTIONS.forEach(q => {
+        const adj = getAdjustedScore(q, answers[q.id]);
+        grandTotal += adj;
+        if (q.facet === "self") selfTotal += adj;
+        if (q.facet === "social") socialTotal += adj;
+      });
+
+      const grandAvg = Number((grandTotal / QUESTIONS.length).toFixed(2));
+      const spiritScore = getAdjustedScore(QUESTIONS[8], answers[9]);
+
+      let mainCategory = "";
+      if (grandTotal <= 20) mainCategory = "Indikasi rendah – perlu klarifikasi lanjut";
+      else if (grandTotal <= 30) mainCategory = "Indikasi sedang – perlu eksplorasi";
+      else mainCategory = "Indikasi tinggi – keterhubungan relatif kuat";
+
+      const scoredItems = QUESTIONS.map(q => {
+        const raw = answers[q.id];
+        return { ...q, raw, adj: getAdjustedScore(q, raw), facetName: FACET_NAMES[q.facet] };
+      });
+      const distressItems = scoredItems.filter(i => i.adj <= 2).sort((a, b) => a.adj - b.adj);
+      const priorityText = distressItems.length === 0
+        ? "Tidak ada"
+        : distressItems.slice(0, 4).map(i => `No.${i.id}(skor=${i.adj})`).join(", ");
+
+      const safetyFlag = (grandTotal <= 20 || distressItems.length > 0)
+        ? "PERLU pemeriksaan keselamatan"
+        : "Normal";
+
+      return {
+        waktu_selesai_klien: finishedStr,
+        inisial_subjek: code,
+        sesi: session,
+        usia_ibu: age,
+        usia_anak: childAge,
+        p1: answers[1],
+        p2_r: answers[2],
+        p3: answers[3],
+        p4: answers[4],
+        p5_r: answers[5],
+        p6: answers[6],
+        p7: answers[7],
+        p8: answers[8],
+        p9: answers[9],
+        p10_r: answers[10],
+        skor_total: grandTotal,
+        rata_rata_total: grandAvg,
+        kategori_total: mainCategory,
+        skor_faset_self: selfTotal,
+        skor_faset_social: socialTotal,
+        skor_butir9_spiritual: spiritScore,
+        prioritas_klarifikasi: priorityText,
+        status_keselamatan: safetyFlag
+      };
+    }
+
+    function getOfflineQueue() {
+      try {
+        const raw = localStorage.getItem(OFFLINE_QUEUE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function setOfflineQueue(arr) {
+      try {
+        localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    async function postToGas(url, payload) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
+    async function sendCurrentToGoogleSheet(isManual) {
+      const url = getActiveGasUrl();
+      const payload = computeAssessmentPayload();
+
+      if (!payload) {
+        if (isManual) showToast("Isi lengkap 10 pernyataan terlebih dahulu.");
+        return;
+      }
+
+      if (!url) {
+        updateDoneSyncPill("local");
+        if (isManual) showToast("URL Web App Google Sheet belum diisi.");
+        return;
+      }
+
+      updateDoneSyncPill("syncing");
+      if (isManual) showToast("Mengirim data ke Google Sheet...");
+
+      try {
+        await postToGas(url, payload);
+        currentSubmissionSynced = true;
+        saveDraft();
+        updateDoneSyncPill("synced");
+        updateSheetStatusUI();
+        if (isManual) showToast("Berhasil! Data subjek masuk ke Google Sheet.");
+      } catch (err) {
+        // Simpan ke antrean lokal jika koneksi gagal
+        const queue = getOfflineQueue();
+        queue.push(payload);
+        setOfflineQueue(queue);
+        updateDoneSyncPill("offline");
+        updateSheetStatusUI();
+        if (isManual) {
+          showToast("Gagal terhubung ke internet/Sheet. Data disimpan di antrean perangkat.");
+        }
+      }
+    }
+
+    async function flushOfflineQueue(notifyUser) {
+      const url = getActiveGasUrl();
+      const queue = getOfflineQueue();
+      if (!url || queue.length === 0) return;
+
+      const remaining = [];
+      let sentCount = 0;
+      for (const item of queue) {
+        try {
+          await postToGas(url, item);
+          sentCount++;
+        } catch (e) {
+          remaining.push(item);
+        }
+      }
+      setOfflineQueue(remaining);
+      updateSheetStatusUI();
+      if (notifyUser && sentCount > 0) {
+        showToast(`${sentCount} data antrean berhasil dikirim ke Google Sheet.`);
+      }
+    }
+
+    function updateSheetStatusUI() {
+      const urlInput = document.getElementById("gasUrlInput");
+      const badge = document.getElementById("sheetConnBadge");
+      const queueInfo = document.getElementById("offlineQueueInfo");
+      if (!urlInput || !badge) return;
+
+      const url = getActiveGasUrl();
+      urlInput.value = url;
+
+      if (url) {
+        badge.className = "score-pill status-high";
+        badge.textContent = "Terhubung (Aktif)";
+      } else {
+        badge.className = "score-pill status-mid";
+        badge.textContent = "Belum Dikonfigurasi";
+      }
+
+      const queue = getOfflineQueue();
+      if (queue.length > 0) {
+        queueInfo.style.display = "block";
+        queueInfo.innerHTML = `Ada <strong>${queue.length} data</strong> tertunda di perangkat ini. <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12px; margin-left:6px;" onclick="flushOfflineQueue(true)">Kirim Sekarang</button>`;
+      } else {
+        queueInfo.style.display = "none";
+      }
+    }
+
+    // ===== SHA-256 Murni JS =====
+    function sha256Fallback(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = "";
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += "\x80";
+      while ((ascii.length % 64) - 56) ascii += "\x00";
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ (~e & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function hashPin(pinText) {
+      const salted = "asesmen-ibu-v5|" + pinText;
+      if (window.crypto && crypto.subtle) {
+        try {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salted));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        } catch (e) {
+          return sha256Fallback(salted);
+        }
+      }
+      return sha256Fallback(salted);
+    }
+
+    async function getActivePinHash() {
+      if (sessionPinHash) return sessionPinHash;
+      try {
+        const stored = localStorage.getItem(PIN_HASH_KEY);
+        if (stored && /^[0-9a-f]{64}$/.test(stored)) {
+          sessionPinHash = stored;
+          return stored;
+        }
+      } catch (e) {}
+      return await hashPin(DEFAULT_ASSESSOR_PIN);
+    }
+
+    function storePinHash(h) {
+      sessionPinHash = h;
+      try { localStorage.setItem(PIN_HASH_KEY, h); } catch (e) {}
+    }
+
+    // ===== Modal PIN =====
+    function promptAssessorPin() {
+      if (phase === "assessor") return;
+      previousPhaseBeforeAssessor = phase;
+      const input = document.getElementById("pinInput");
+      input.value = "";
+      input.type = "password";
+      input.classList.remove("error");
+      document.getElementById("pinToggleBtn").textContent = "👁️";
+      document.getElementById("pinErrorText").textContent = "";
+      document.getElementById("pinModal").classList.remove("hidden");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.add("hidden");
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "pinModal") closePinModal();
+    }
+
+    function handlePinKeydown(event) {
+      if (event.key === "Enter") { event.preventDefault(); verifyAssessorPin(); }
+      else if (event.key === "Escape") closePinModal();
+    }
+
+    function togglePinVisibility() {
+      const input = document.getElementById("pinInput");
+      const btn = document.getElementById("pinToggleBtn");
+      input.type = input.type === "password" ? "text" : "password";
+      btn.textContent = input.type === "password" ? "👁️" : "🙈";
+      input.focus();
+    }
+
+    async function verifyAssessorPin() {
+      const input = document.getElementById("pinInput");
+      const err = document.getElementById("pinErrorText");
+      const modalCard = document.getElementById("pinModalCard");
+      const entered = input.value.trim();
+
+      function fail(msg) {
+        input.classList.add("error");
+        err.textContent = msg;
+        input.value = "";
+        input.focus();
+        modalCard.classList.remove("shake");
+        void modalCard.offsetWidth;
+        modalCard.classList.add("shake");
+      }
+
+      if (!/^\d{4,6}$/.test(entered)) return fail("PIN harus terdiri dari 4–6 digit angka.");
+
+      const enteredHash = await hashPin(entered);
+      const activeHash = await getActivePinHash();
+
+      if (enteredHash === activeHash) {
+        closePinModal();
+        openAssessorDashboard();
+      } else {
+        fail("PIN tidak sesuai. Silakan coba lagi.");
+      }
+    }
+
+    function toggleChangePinPanel() {
+      const panel = document.getElementById("changePinPanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) document.getElementById("newPinInput").focus();
+    }
+
+    async function saveNewAssessorPin() {
+      const newInput = document.getElementById("newPinInput");
+      const val = newInput.value.trim();
+      if (!/^\d{4,6}$/.test(val)) {
+        showToast("PIN baru harus terdiri dari 4 hingga 6 digit angka.");
+        newInput.focus();
+        return;
+      }
+      const h = await hashPin(val);
+      storePinHash(h);
+      newInput.value = "";
+      document.getElementById("changePinPanel").classList.add("hidden");
+      showToast("PIN asesor baru berhasil disimpan.");
+    }
+
+    // ===== Panel asesor =====
+    function openAssessorDashboard() {
+      buildAssessorAnalysis();
+      updateSheetStatusUI();
+      document.getElementById("changePinPanel").classList.add("hidden");
+      showScreen("assessor");
+    }
+
+    function lockAssessor() {
+      const target = previousPhaseBeforeAssessor && previousPhaseBeforeAssessor !== "assessor"
+        ? previousPhaseBeforeAssessor
+        : (answeredCount() === QUESTIONS.length ? "done" : "intro");
+      showScreen(target);
+      if (target === "questions") renderStep();
+      showToast("Panel asesor telah dikunci.");
+    }
+
+    function resetSubject() {
+      if (!confirm("Hapus jawaban subjek ini dari layar dan mulai subjek baru?\n\nPastikan data sudah tersimpan di Google Sheet atau diunduh terlebih dahulu.")) return;
+      discardDraft();
+      generatedReportText = "";
+      previousPhaseBeforeAssessor = "intro";
+      showScreen("intro");
+    }
+
+    function buildAssessorAnalysis() {
+      const code = document.getElementById("subjectCode").value.trim() || "Anonim";
+      const session = document.getElementById("sessionNum").value;
+      const age = document.getElementById("subjectAge").value.trim() || "-";
+      const childAge = document.getElementById("childAge").value.trim() || "-";
+      const finishedStr = completedAt ? fmtDate(completedAt) : "Belum selesai";
+      const nowStr = fmtDate(new Date().toISOString());
+
+      document.getElementById("assessorMeta").innerHTML = `
+        <span class="meta-pill">Subjek: <strong>${escapeHtml(code)}</strong></span>
+        <span class="meta-pill">${escapeHtml(session)}</span>
+        <span class="meta-pill">Usia ibu: ${escapeHtml(age)}</span>
+        <span class="meta-pill">Usia anak: ${escapeHtml(childAge)}</span>
+        <span class="meta-pill">Status: ${escapeHtml(finishedStr)}</span>`;
+
+      if (answeredCount() < QUESTIONS.length) {
+        document.getElementById("dimensionResults").innerHTML = `
+          <div style="background: var(--warning-light); border: 1.5px solid #f5dfa8; border-radius: var(--radius-md); padding: 14px; color: #6e4511; font-size: 13.5px;">
+            <strong>Data pengisian belum lengkap (${answeredCount()} dari ${QUESTIONS.length} butir terjawab).</strong><br />
+            Skor total akan otomatis dihitung setelah responden menyelesaikan seluruh 10 pernyataan. Anda tetap dapat mengatur URL Google Sheet atau PIN asesor di bawah.
+          </div>`;
+        document.getElementById("probeResults").innerHTML = `<p style="font-size: 13px; color: var(--text-muted); margin: 0;">Menunggu pengisian lengkap 10 pernyataan.</p>`;
+        document.getElementById("allItemsTable").innerHTML = `<p style="font-size: 13px; color: var(--text-muted); margin: 0;">Belum ada rincian lengkap yang ditampilkan.</p>`;
+        generatedReportText = "";
+        return;
+      }
+
+      const lines = [
+        "RINGKASAN HASIL KUESIONER KETERHUBUNGAN & PENERIMAAN DIRI (10 BUTIR)",
+        "Catatan: indikasi awal dari instrumen yang belum divalidasi; bukan diagnosis.",
+        `Inisial Subjek : ${code}`,
+        `Sesi           : ${session}`,
+        `Usia Ibu       : ${age}`,
+        `Usia Anak      : ${childAge}`,
+        `Waktu selesai  : ${finishedStr}`,
+        `Ringkasan dibuat: ${nowStr}`,
+        "------------------------------------------------------------",
+        "1. SKOR TOTAL (Rentang 10 - 40):"
+      ];
+
+      let grandTotal = 0;
+      QUESTIONS.forEach(q => { grandTotal += getAdjustedScore(q, answers[q.id]); });
+      const grandAvg = (grandTotal / QUESTIONS.length).toFixed(2);
+      const grandPct = Math.round(((grandTotal - 10) / 30) * 100);
+
+      let mainCategory, mainBadgeClass, mainBarColor;
+      if (grandTotal <= 20) {
+        mainCategory = "Indikasi rendah – perlu klarifikasi lanjut";
+        mainBadgeClass = "status-low"; mainBarColor = "#d64545";
+      } else if (grandTotal <= 30) {
+        mainCategory = "Indikasi sedang – perlu eksplorasi";
+        mainBadgeClass = "status-mid"; mainBarColor = "#c97316";
+      } else {
+        mainCategory = "Indikasi tinggi – keterhubungan relatif kuat";
+        mainBadgeClass = "status-high"; mainBarColor = "#1f8a65";
+      }
+
+      lines.push(`- Total: ${grandTotal}/40 (rata-rata ${grandAvg}/4.00) -> [${mainCategory}]`);
+      lines.push("");
+      lines.push("Rincian per faset:");
+
+      let cardsHtml = `
+        <div class="dim-card primary-score-card">
+          <div class="dim-top">
+            <span class="dim-name" style="font-size: 15.5px;">Skor Total (10 Butir)</span>
+            <span class="score-pill ${mainBadgeClass}">${escapeHtml(mainCategory)}</span>
+          </div>
+          <div class="dim-bar-track"><div class="dim-bar-fill" style="width: ${Math.max(grandPct, 6)}%; background-color: ${mainBarColor};"></div></div>
+          <div class="dim-meta">
+            <span>Skor total: <strong>${grandTotal} / 40</strong></span>
+            <span>Rata-rata butir: <strong>${grandAvg} / 4.00</strong></span>
+          </div>
+        </div>`;
+
+      cardsHtml += SUB_FACETS.map(facet => {
+        const facetQs = QUESTIONS.filter(q => q.facet === facet.id);
+        let subTotal = 0;
+        facetQs.forEach(q => { subTotal += getAdjustedScore(q, answers[q.id]); });
+        const subAvgNum = subTotal / facetQs.length;
+        const subAvg = subAvgNum.toFixed(2);
+        const maxSub = facetQs.length * 4;
+        const subPct = Math.round(((subTotal - facetQs.length) / (maxSub - facetQs.length)) * 100);
+
+        let subCat, subBadge, subColor;
+        if (subAvgNum <= 2.0) { subCat = "Perlu eksplorasi lebih lanjut"; subBadge = "status-low"; subColor = "#d64545"; }
+        else if (subAvgNum <= 3.0) { subCat = "Cukup"; subBadge = "status-mid"; subColor = "#c97316"; }
+        else { subCat = "Kuat"; subBadge = "status-high"; subColor = "#1f8a65"; }
+
+        lines.push(`  * ${facet.name} (${facetQs.length} butir): ${subTotal}/${maxSub} (rata-rata ${subAvg}) -> [${subCat}]`);
+
+        return `
+          <div class="dim-card">
+            <div class="dim-top">
+              <span class="dim-name">${facet.name} (${facetQs.length} butir)</span>
+              <span class="score-pill ${subBadge}">${subCat}</span>
+            </div>
+            <div class="dim-bar-track"><div class="dim-bar-fill" style="width: ${Math.max(subPct, 6)}%; background-color: ${subColor};"></div></div>
+            <div class="dim-meta">
+              <span>Skor faset: <strong>${subTotal} / ${maxSub}</strong></span>
+              <span>Rata-rata: <strong>${subAvg} / 4.00</strong></span>
+            </div>
+          </div>`;
+      }).join("");
+
+      cardsHtml += `<p class="dim-note">Butir 9 (keterhubungan batin) hanya satu butir, sehingga tidak dihitung sebagai faset. Butir ini tetap masuk skor total.</p>`;
+      document.getElementById("dimensionResults").innerHTML = cardsHtml;
+
+      const scoredItems = QUESTIONS.map(q => {
+        const raw = answers[q.id];
+        return { ...q, raw, adj: getAdjustedScore(q, raw), facetName: FACET_NAMES[q.facet] };
+      });
+      const distressItems = scoredItems.filter(i => i.adj <= 2).sort((a, b) => a.adj - b.adj);
+      const strengthItems = scoredItems.filter(i => i.adj === 4);
+
+      let probeHtml = "";
+      lines.push("");
+      lines.push("2. BUTIR PRIORITAS KLARIFIKASI:");
+
+      if (distressItems.length === 0) {
+        probeHtml += `<p style="font-size: 13.5px; color: var(--success); font-weight: 600;">Tidak ada butir dengan skor konversi 1–2. Lanjutkan wawancara semiterstruktur seperti biasa.</p>`;
+        lines.push("- Tidak ada butir dengan skor konversi 1–2.");
+      } else {
+        distressItems.slice(0, 4).forEach(item => {
+          const levelLabel = item.adj === 1 ? "Prioritas tinggi (skor konversi 1/4)" : "Perlu klarifikasi (skor konversi 2/4)";
+          const revNote = item.reverse ? " — butir negatif, skor sudah dikonversi" : "";
+          probeHtml += `
+            <div class="probe-item">
+              <span class="probe-tag">${levelLabel} &bull; ${escapeHtml(item.facetName)}</span>
+              <p class="probe-q">No. ${item.id}: "${item.text}"</p>
+              <p class="probe-ans">Jawaban responden: <strong>${getRawLabel(item.raw)}</strong>${revNote}</p>
+            </div>`;
+          lines.push(`- [${item.adj === 1 ? "Prioritas tinggi" : "Perlu klarifikasi"}] No. ${item.id} (${item.facetName}): jawaban "${getRawLabel(item.raw)}"${item.reverse ? ` (butir negatif, skor konversi ${item.adj}/4)` : ""} -> "${item.text}"`);
+        });
+      }
+
+      const flag = grandTotal <= 20 || distressItems.length > 0;
+      probeHtml += `
+        <div class="probe-item ${flag ? "" : "neutral"}">
+          <span class="probe-tag">${flag ? "Perlu pemeriksaan keselamatan singkat" : "Prosedur keselamatan"}</span>
+          <p class="probe-q">${flag
+            ? "Sebelum sesi berakhir, tanyakan kondisi keselamatan responden secara langsung. Rujuk ke layanan profesional bila ada tanda distres berat atau pikiran menyakiti diri."
+            : "Tetap siapkan rujukan bila muncul tanda distres berat selama sesi."}</p>
+          <p class="probe-ans">Nomor rujukan: ${escapeHtml(REFERRAL_TEXT)}</p>
+        </div>`;
+      lines.push(`- Pemeriksaan keselamatan: ${flag ? "PERLU (skor total <= 20 atau ada butir skor 1-2)" : "tidak terpicu, tetap siapkan rujukan"}.`);
+
+      if (strengthItems.length > 0) {
+        const top = strengthItems[0];
+        probeHtml += `
+          <div class="probe-item strength">
+            <span class="probe-tag">Kekuatan utama (skor konversi 4) &bull; ${escapeHtml(top.facetName)}</span>
+            <p class="probe-q">No. ${top.id}: "${top.text}"</p>
+            <p class="probe-ans">Jawaban responden: <strong>${getRawLabel(top.raw)}</strong>. Dapat digunakan sebagai penguat selama sesi.</p>
+          </div>`;
+        lines.push(`- [Kekuatan utama] No. ${top.id} (${top.facetName}): "${top.text}"`);
+      }
+
+      document.getElementById("probeResults").innerHTML = probeHtml;
+
+      lines.push("");
+      lines.push("3. RINCIAN JAWABAN SELURUH BUTIR (1 - 10):");
+      document.getElementById("allItemsTable").innerHTML = scoredItems.map(item => {
+        lines.push(`No. ${item.id} ${item.reverse ? "(R)" : "   "} | Jawaban: ${item.raw} (${getRawLabel(item.raw)}) | Skor konversi: ${item.adj}/4`);
+        return `
+          <div style="padding: 9px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;">
+            <div>
+              <strong>${item.id}.</strong> ${item.text}
+              ${item.reverse ? '<span style="font-size:11px; color:#c97316; font-weight:700;"> [R]</span>' : ""}
+            </div>
+            <div style="text-align: right; white-space: nowrap; font-size: 12px;">
+              <span style="display:block; font-weight:700; color: var(--primary-dark);">${getRawLabel(item.raw)}</span>
+              <span style="color: var(--text-muted);">Skor konversi: ${item.adj}/4</span>
+            </div>
+          </div>`;
+      }).join("");
+
+      generatedReportText = lines.join("\n");
+    }
+
+    function fallbackCopyText(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ringkasan berhasil disalin.");
+      } catch (err) {
+        showToast("Gagal menyalin. Silakan gunakan tombol Unduh (.txt).");
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copySummaryToClipboard() {
+      if (!generatedReportText) return showToast("Data belum lengkap, ringkasan belum tersedia.");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(generatedReportText)
+          .then(() => showToast("Ringkasan berhasil disalin ke clipboard."))
+          .catch(() => fallbackCopyText(generatedReportText));
+      } else {
+        fallbackCopyText(generatedReportText);
+      }
+    }
+
+    function downloadTxtReport() {
+      if (!generatedReportText) return showToast("Data belum lengkap, ringkasan belum tersedia.");
+      const code = (document.getElementById("subjectCode").value.trim() || "Subjek").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const blob = new Blob([generatedReportText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Hasil_Keterhubungan_${code}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Ringkasan (.txt) berhasil diunduh.");
+    }
+
+    init();
+  </script>
+</body>
+</html>
